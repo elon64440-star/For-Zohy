@@ -8,81 +8,148 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(160deg, #fff5f7 0%, #fde8ee 50%, #fffaf0 100%);
+      background: linear-gradient(160deg, #fff0f5 0%, #ffe0eb 50%, #fffaf0 100%);
       color: #2d1e24;
       min-height: 100vh;
-      padding: 24px 16px 60px;
+      padding: 24px 16px 70px;
       display: flex;
       justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .float-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .bubble {
+      position: absolute;
+      bottom: -60px;
+      font-size: 24px;
+      opacity: 0.55;
+      animation: rise linear infinite;
+    }
+    @keyframes rise {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.65; }
+      85% { opacity: 0.65; }
+      100% { transform: translateY(-115vh) rotate(24deg); opacity: 0; }
     }
     .card {
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 460px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid #f5d0dc;
-      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #f4c8d8;
+      border-radius: 26px;
       padding: 28px 20px;
-      box-shadow: 0 16px 40px rgba(190, 75, 115, 0.12);
+      box-shadow: 0 18px 42px rgba(190, 65, 110, 0.16);
       text-align: center;
+      animation: popIn 0.6s ease out;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .tag {
       display: inline-block;
-      background: #ffe4ec;
-      color: #b83260;
+      background: #ffe1eb;
+      color: #b52b5b;
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 1px;
       text-transform: uppercase;
       padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     h1 {
       font-size: 30px;
       line-height: 1.2;
-      color: #7a1c3e;
+      color: #7c183c;
       margin-bottom: 10px;
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
     }
     .sub {
       font-size: 15px;
-      color: #5c434c;
+      color: #5a4049;
       line-height: 1.6;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
     .box {
-      background: #fff8fa;
-      border: 1px dashed #e79bb5;
-      border-radius: 18px;
-      padding: 18px;
+      background: #fff7fa;
+      border: 1px dashed #e695b1;
+      border-radius: 20px;
+      padding: 18px 14px;
       margin-bottom: 18px;
     }
     .btn {
-      background: linear-gradient(135deg, #d6336c, #e64980);
+      background: linear-gradient(135deg, #d6336c, #f06595);
       color: #fff;
       border: none;
       border-radius: 999px;
-      padding: 12px 22px;
-      font-size: 15px;
+      padding: 12px 20px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(214, 51, 108, 0.25);
+      transition: transform 0.2s ease;
     }
-    .btn:active { transform: scale(0.97); }
+    .btn:active { transform: scale(0.96); }
     .wish-text {
       margin-top: 14px;
       font-size: 15px;
       line-height: 1.6;
-      color: #4a2332;
+      color: #492030;
       min-height: 44px;
     }
-    .cake-area {
-      margin-top: 10px;
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .polaroid {
+      background: #ffffff;
+      border: 1px solid #f2d5df;
+      border-radius: 14px;
+      padding: 8px 8px 12px;
+      box-shadow: 0 6px 16px rgba(124, 24, 60, 0.08);
+    }
+    .polaroid img {
+      width: 100%;
+      height: 125px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .caption-input {
+      width: 100%;
+      border: 1px solid #f0cbd8;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 12px;
+      color: #492030;
+      text-align: center;
+      background: #fffdfd;
     }
     .cake-emoji {
       font-size: 56px;
-      display: block;
+      display: inline-block;
       margin-bottom: 10px;
-      transition: transform 0.3s ease;
+      animation: bob 2s ease-in-out infinite;
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
     }
     .blow-msg {
       margin-top: 12px;
@@ -90,19 +157,22 @@
       font-weight: 600;
       color: #9c2550;
     }
+    input[type="file"] { display: none; }
     .footer-note {
-      margin-top: 22px;
+      margin-top: 18px;
       font-size: 13px;
-      color: #7a5c66;
+      color: #795964;
     }
   </style>
 </head>
 <body>
+  <div class="float-bg" id="floatBg"></div>
+
   <div class="card">
     <div class="tag">Special Day For Zohy</div>
     <h1>Happy Birthday, Zohy! 🎂✨</h1>
     <p class="sub">
-      May your day be filled with smiles, warmth, peace, and every happiness you truly deserve.
+      Wishing you a day full of warm moments, big smiles, and sweet memories.
     </p>
 
     <div class="box">
@@ -110,27 +180,62 @@
       <p class="wish-text" id="wishText">Tap the button above to open a special wish...</p>
     </div>
 
-    <div class="box cake-area">
-      <span class="cake-emoji" id="cakeEmoji">🎂🕯️</span>
+    <div class="box">
+      <label class="btn" for="photoInput">Add Photos From Gallery 📷</label>
+      <input id="photoInput" type="file" accept="image/*" multiple />
+      <div class="photo-grid" id="photoGrid"></div>
+    </div>
+
+    <div class="box">
+      <span class="cake-emoji" id="cakeEmoji">🎂🕯️</span><br />
       <button class="btn" id="blowBtn" type="button">Make A Wish &amp; Blow Candle ✨</button>
       <p class="blow-msg" id="blowMsg">Candle is glowing bright!</p>
     </div>
 
-    <p class="footer-note">Made with care for your special day 💖</p>
+    <p class="footer-note">Made with care for Zohy 💖</p>
   </div>
 
   <script>
-    const wishes = [
-      "Happy Birthday Zohy! Wishing you endless laughter, good health, and bright days ahead.",
-      "Here is to another year of wonderful moments, sweet memories, and big dreams coming true.",
-      "May every single day bring you reasons to smile. Have the happiest birthday, Zohy!"
-    ];
-    let idx = 0;
+    const bg = document.getElementById("floatBg");
+    const icons = ["🎈", "💖", "✨", "🌸", "🎉"];
+    for (let i = 0; i < 14; i++) {
+      const span = document.createElement("span");
+      span.className = "bubble";
+      span.textContent = icons[i % icons.length];
+      span.style.left = `${(i * 7.5) % 96}%`;
+      span.style.animationDuration = `${7 + (i % 5) * 2}s`;
+      span.style.animationDelay = `${(i % 6) * -1.4}s`;
+      bg.appendChild(span);
+    }
 
+    const wishes = [
+      "Happy Birthday Zohy! May every day ahead bring you joy, peace, and reasons to smile.",
+      "Here is to laughter, good times, and bright memories all year long. Happy Birthday!",
+      "Wishing you a wonderful birthday filled with everything that makes you happy, Zohy!"
+    ];
+    let wIdx = 0;
     document.getElementById("wishBtn").addEventListener("click", () => {
-      const el = document.getElementById("wishText");
-      el.textContent = wishes[idx % wishes.length];
-      idx++;
+      document.getElementById("wishText").textContent = wishes[wIdx % wishes.length];
+      wIdx++;
+    });
+
+    const photoInput = document.getElementById("photoInput");
+    const photoGrid = document.getElementById("photoGrid");
+    photoInput.addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []);
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const wrap = document.createElement("div");
+          wrap.className = "polaroid";
+          wrap.innerHTML = `
+            <img src="${ev.target.result}" alt="Memory photo" />
+            <input class="caption-input" type="text" placeholder="Write caption..." />
+          `;
+          photoGrid.appendChild(wrap);
+        };
+        reader.readAsDataURL(file);
+      });
     });
 
     let blown = false;
@@ -138,10 +243,9 @@
       const cake = document.getElementById("cakeEmoji");
       const msg = document.getElementById("blowMsg");
       const btn = document.getElementById("blowBtn");
-
       if (!blown) {
         cake.textContent = "🎂🎉";
-        msg.textContent = "Wish sent into the universe! Happy Birthday Zohy!";
+        msg.textContent = "Wish made! Happy Birthday Zohy!";
         btn.textContent = "Light Candle Again 🕯️";
         blown = true;
       } else {
