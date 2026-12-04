@@ -1,1 +1,156 @@
-https://share.gemini.google/PxLvXYsrPR4h
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Zohy ✨</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(160deg, #fff5f7 0%, #fde8ee 50%, #fffaf0 100%);
+      color: #2d1e24;
+      min-height: 100vh;
+      padding: 24px 16px 60px;
+      display: flex;
+      justify-content: center;
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #f5d0dc;
+      border-radius: 24px;
+      padding: 28px 20px;
+      box-shadow: 0 16px 40px rgba(190, 75, 115, 0.12);
+      text-align: center;
+    }
+    .tag {
+      display: inline-block;
+      background: #ffe4ec;
+      color: #b83260;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 30px;
+      line-height: 1.2;
+      color: #7a1c3e;
+      margin-bottom: 10px;
+    }
+    .sub {
+      font-size: 15px;
+      color: #5c434c;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+    .box {
+      background: #fff8fa;
+      border: 1px dashed #e79bb5;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .btn {
+      background: linear-gradient(135deg, #d6336c, #e64980);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(214, 51, 108, 0.25);
+    }
+    .btn:active { transform: scale(0.97); }
+    .wish-text {
+      margin-top: 14px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #4a2332;
+      min-height: 44px;
+    }
+    .cake-area {
+      margin-top: 10px;
+    }
+    .cake-emoji {
+      font-size: 56px;
+      display: block;
+      margin-bottom: 10px;
+      transition: transform 0.3s ease;
+    }
+    .blow-msg {
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #9c2550;
+    }
+    .footer-note {
+      margin-top: 22px;
+      font-size: 13px;
+      color: #7a5c66;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="tag">Special Day For Zohy</div>
+    <h1>Happy Birthday, Zohy! 🎂✨</h1>
+    <p class="sub">
+      May your day be filled with smiles, warmth, peace, and every happiness you truly deserve.
+    </p>
+
+    <div class="box">
+      <button class="btn" id="wishBtn" type="button">Tap For A Birthday Wish 💌</button>
+      <p class="wish-text" id="wishText">Tap the button above to open a special wish...</p>
+    </div>
+
+    <div class="box cake-area">
+      <span class="cake-emoji" id="cakeEmoji">🎂🕯️</span>
+      <button class="btn" id="blowBtn" type="button">Make A Wish &amp; Blow Candle ✨</button>
+      <p class="blow-msg" id="blowMsg">Candle is glowing bright!</p>
+    </div>
+
+    <p class="footer-note">Made with care for your special day 💖</p>
+  </div>
+
+  <script>
+    const wishes = [
+      "Happy Birthday Zohy! Wishing you endless laughter, good health, and bright days ahead.",
+      "Here is to another year of wonderful moments, sweet memories, and big dreams coming true.",
+      "May every single day bring you reasons to smile. Have the happiest birthday, Zohy!"
+    ];
+    let idx = 0;
+
+    document.getElementById("wishBtn").addEventListener("click", () => {
+      const el = document.getElementById("wishText");
+      el.textContent = wishes[idx % wishes.length];
+      idx++;
+    });
+
+    let blown = false;
+    document.getElementById("blowBtn").addEventListener("click", () => {
+      const cake = document.getElementById("cakeEmoji");
+      const msg = document.getElementById("blowMsg");
+      const btn = document.getElementById("blowBtn");
+
+      if (!blown) {
+        cake.textContent = "🎂🎉";
+        msg.textContent = "Wish sent into the universe! Happy Birthday Zohy!";
+        btn.textContent = "Light Candle Again 🕯️";
+        blown = true;
+      } else {
+        cake.textContent = "🎂🕯️";
+        msg.textContent = "Candle is glowing bright!";
+        btn.textContent = "Make A Wish & Blow Candle ✨";
+        blown = false;
+      }
+    });
+  </script>
+</body>
+</html>
